@@ -2,10 +2,6 @@
 
 The tests of mrepo-base-runtime, a section per file, each test by its name.
 
-## `fixture.js`
-
-Not a test itself. A booted repository in the first form, kept for the boot module's test until the boot is brought to the request; this module's tests use it no more.
-
 ## `program.js`
 
 Shared by the tests, not a test itself. A program as `runtime/start` starts one: it writes its state, removes it as it ends, ends on SIGTERM.

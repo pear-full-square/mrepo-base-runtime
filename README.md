@@ -119,9 +119,7 @@ mrepo's own packages: `bare
   package's `start` test (`haiccing/base-package-runtime`), where its
   types are. Not here yet: the cycle on the p2p host and on native git,
   the commission and the decommission, a start detached: with the
-  packages their protocols are in, as those are brought to the request
-  (`test/fixture.js`: the first form's, the boot module's test's until
-  then).
+  packages their protocols are in, as those are brought to the request.
 
 ## Tests
 
