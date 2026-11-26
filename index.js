@@ -57,7 +57,7 @@ import { openStore } from 'p2p-store'
 import { mrepos } from 'p2p-mrepo'
 import { openRepo, writer } from 'mycelium-git'
 import { nativeBackend, p2pgitBackend } from 'mycelium-git'
-import { INBOX, OUTBOX, MREPOS, inboxFolder, inboxOf, post, viewOf, gitdirOf, setting, request, principals, layer, internal, hookOf, parse, runLines, DONE, OUTSIDE, nameOf, tick, drop, record, checkpoint } from 'mrepo-base-request'
+import { INBOX, OUTBOX, MREPOS, inboxFolder, inboxOf, post, viewOf, gitdirOf, setting, request, principals, layer, internal, hookOf, parse, runLines, DONE, nameOf, tick, drop, record, checkpoint } from 'mrepo-base-request'
 import { execute, failed, XPATH_LOG } from 'mrepo-base-execute'
 import { IDENTITY } from 'mrepo-base-xpath'
 export { run as runtimeRun } from './external/run/index.js'
@@ -356,7 +356,7 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
       }
       // the lines queued as the mrepo's own: placed now, between passes
       stage = 'own'
-      for (const q of ctx.queued.splice(0)) await internal(ctx, q.line, q.name, { at: OUTSIDE })
+      for (const q of ctx.queued.splice(0)) await internal(ctx, q.line, q.name)
       stage = 'request'
       await request(ctx)
       stage = 'execute'
