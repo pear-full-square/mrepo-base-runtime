@@ -2,15 +2,9 @@
 
 The tests of mrepo-base-runtime, a section per file, each test by its name.
 
-## `cycle.test.js`
-
-- the cycle on p2p and on git: initialise (preloaded), start, create, read, delete, refused, stop, shutdown
-- where the layers live on the p2p host: the atomic ones in the store, the rest on disk
-- commission and decommission: the commission hook run after the boot, at every start (a restart runs it again, idempotent), its state in the status, waited for; a decommission asked, its lines run; a line that fails said
-
 ## `fixture.js`
 
-Shared by the tests, not a test itself. A booted repository for the tests: the repository `host`, its layers, an empty packages manifest, its service state booted, the pending queue preloaded with service/initialise.
+Not a test itself. A booted repository in the first form, kept for the boot module's test until the boot is brought to the request; this module's tests use it no more.
 
 ## `program.js`
 
@@ -24,13 +18,12 @@ Shared by the tests, not a test itself. A program as `runtime/start` starts one:
 
 ## `runtime.js`
 
-Shared by the tests, not a test itself. The runtime from the command line, started with the crud and service protocols as packages would offer them.
+Shared by the tests, not a test itself. The runtime from the command line, with no protocol of its own.
 
 ## `runtime.test.js`
 
 - version: the module and its version
 - a bad call: exit 2
-- the runtime: started detached, the store held, asked over its connection, stopped
 
 ## `registry.test.js`
 
