@@ -53,10 +53,10 @@ mrepo's own packages: `bare
 - A line of a hook, the mrepo's own (`ctx.own`): queued, placed by the
   next pass as an internal request, the request returned waited for in
   `request/done`.
-- The schema registry (`ctx.registry`, `registryOf(work)`): the one way
-  to a type, where the install has it
-  (`<work>/mrepos/local/avro-registry/avro`); handed to the request
-  protocol's pass, which takes nothing in without it.
+- What it checks by (`ctx.types`, `typesOf(repo)`): the types its own
+  mrepo holds, in its `avro` layer (`/avro/types/<org>/<package>/
+  <name>.avsc`), read once as it starts; handed to the request
+  protocol's pass, which takes nothing in without them.
 - Its unique URI, `<swarm>/<node>`, a path, read from its runtime layer
   (`/runtime/mrepo.json`) as it starts; its name where it has none. It is
   how the mrepo is addressed: its inbox's topic, its requests'. In its
@@ -123,4 +123,4 @@ mrepo's own packages: `bare
 
 ## Tests
 
-- `brittle-bare test/*.test.js` (Bare installed): the runtime from the command line (its version, a bad call); a package's program placed, started, stopped, its config laid; the registry asked for a type; each test by its name in [test/](test/).
+- `brittle-bare test/*.test.js` (Bare installed): the runtime from the command line (its version, a bad call); a package's program placed, started, stopped, its config laid; the types an mrepo holds, from its avro layer; each test by its name in [test/](test/).

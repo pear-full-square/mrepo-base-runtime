@@ -65,8 +65,8 @@ export { lay as runtimeLay } from './external/lay/index.js'
 export { start as runtimeStart } from './external/start/index.js'
 export { stop as runtimeStop } from './external/stop/index.js'
 export { programAt, stateOf as programState, launch as launchProgram, end as endProgram } from './internal/program/index.js'
-import { registryOf, mountOf } from './internal/registry/index.js'
-export { registryOf, mountOf }
+import { typesOf, HELD, fileOf } from './internal/types/index.js'
+export { typesOf, HELD, fileOf }
 import { pathToFileURL } from 'bare-url'
 import pkg from './package.json' with { type: 'json' }
 
@@ -165,11 +165,10 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
   // Its unique URI (<swarm>/<node>, a path), from its runtime layer; its name where
   // it has none: how it is addressed (its inbox's topic, its requests').
   ctx.uri = await ctx.repo.read(IDENTITY).then(b => JSON.parse(b.toString()).uri, () => null) ?? repo.name
-  // The schema registry, the one way to a type: where the install has it
-  // (its work folder: <work>/mrepos/local/avro-registry/avro, mounted by
-  // the warm boot, the registry component's after). The inbox takes
-  // nothing in without it (mrepo-base-request, wrong).
-  ctx.registry = work ? registryOf(work) : null
+  // What it checks by: the types its own mrepo holds, in its avro layer
+  // (the three essential types there from its deploy), read once, now. The
+  // inbox takes nothing in without them (mrepo-base-request, wrong).
+  ctx.types = await typesOf(ctx.repo)
   // A request into its own inbox, as its storage takes one: the inbox layer
   // straight on git, the inbox folder otherwise (taken in from there).
   // A line of a hook or a script, as the mrepo's own: queued here, placed by
