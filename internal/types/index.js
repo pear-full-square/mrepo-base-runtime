@@ -26,17 +26,18 @@ function refers (schema) {
 
 // typesOf(repo) -> { held, type(uri), valid(uri, value) }: every type the
 // mrepo holds read once, as its runtime starts; from then a check reads
-// nothing (a type never changes under its fingerprint; one given later is
-// added as it is cached). A type made when first asked, the types it names
-// made first.
+// nothing (a type never changes under its fingerprint). A type made when
+// first asked, the types it names made first. What cannot be read is
+// thrown, with the file: a runtime does not start on types it cannot read.
 // log: none (reads only; whoever asks says what it did)
 export async function typesOf (repo) {
   const schemas = new Map()
-  // catch: no avro layer, or nothing in it: it holds none
-  const found = await repo.select(`${HELD}/*/*/*`).catch(() => [])
-  for (const [path] of found) {
+  // (no avro layer, or nothing in it: the selection is empty, it holds none)
+  for (const [path] of await repo.select(`${HELD}/*/*/*`)) {
     if (!path.endsWith('.avsc')) continue
-    schemas.set(path.slice(HELD.length + 1, -'.avsc'.length), JSON.parse((await repo.read(path)).toString()))
+    const text = (await repo.read(path)).toString()
+    // catch: not JSON: said with the file it is
+    try { schemas.set(path.slice(HELD.length + 1, -'.avsc'.length), JSON.parse(text)) } catch (err) { throw new Error(`not a type's file: ${path} (${err.message})`, { cause: err }) }
   }
   const named = {}
   const types = new Map()
