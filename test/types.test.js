@@ -43,6 +43,8 @@ test('the types an mrepo holds: read from its avro layer as its runtime starts; 
   t.exception(() => types.type('../packages/x'), /not a type's name/, 'a path out of it: refused')
   t.exception(() => types.type('haiccing/base-package-x/lone'), /type not held: haiccing\/base-package-x\/gone/, 'one that names a type it does not hold: said')
   t.is(types.type('haiccing/base-package-x/part').name, 'haiccing.basePackageX.part', 'one that failed left no name behind: the others still made')
+  t.alike([types.type('avro/string').typeName, types.valid('avro/long', 3), types.held.includes('avro/string')], ['string', { valid: true }, false], 'one of AVRO\'s own, by its URI: a type it has without a file, not among what its layer holds')
+  t.exception(() => types.type('avro/array'), /not a type of AVRO's own: avro\/array/, 'avro/ and none: said')
 })
 
 test('an mrepo with no avro layer, or nothing in it: it holds none', async (t) => {

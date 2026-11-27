@@ -1,6 +1,6 @@
 // types: what a runtime checks by: the types its own mrepo holds, in its
 // avro layer (README.md beside it).
-import { typeOf, valid, uriOf } from 'mycelium-avro'
+import { typeOf, valid, uriOf, primitiveOf } from 'mycelium-avro'
 
 // Where an mrepo holds its types: its avro layer, a file a type at its URI.
 export const HELD = '/avro/types'
@@ -43,6 +43,10 @@ export async function typesOf (repo) {
   const types = new Map()
   const type = uri => {
     if (types.has(uri)) return types.get(uri)
+    // one of AVRO's own, by its URI (avro/<name>): held by every mrepo, no file
+    // (avro/ and none of them: said by primitiveOf)
+    const own = typeof uri === 'string' ? primitiveOf(uri) : null
+    if (own) { types.set(uri, own); return own }
     if (typeof uri !== 'string' || !uri || uri.split('/').some(p => !p || p === '.' || p === '..')) throw new Error(`not a type's name: ${uri}`)
     const schema = schemas.get(uri)
     if (!schema) throw new Error(`type not held: ${uri} (not in this mrepo's avro layer, ${fileOf(uri)}; a type not held is the schema registry's to give)`)

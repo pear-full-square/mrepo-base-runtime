@@ -19,7 +19,9 @@ as its runtime starts.
 
 - `held`: the URIs of the types it holds, sorted.
 - `type(uri)`: the type of that name (`mycelium-avro`'s), made when
-  first asked and kept; the types it refers to by name made first.
+  first asked and kept; the types it refers to by name made first. One
+  of AVRO's own, by its URI (`avro/string`, ...): a type every mrepo
+  has, with no file in its layer and not in `held`.
 - `valid(uri, value)`: the value checked against it, strictly:
   `{ valid: true }` or `{ valid: false, problems }`.
 
