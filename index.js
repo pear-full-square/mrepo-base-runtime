@@ -197,7 +197,7 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
   })
   // a request returned, from its outbox layer: null until it is there
   // catch: not in the outbox yet: none
-  ctx.answer = offset => layer(ctx, 'outbox').read(nameOf(offset)).then(out => out.value, () => null)
+  ctx.completedBy = offset => layer(ctx, 'outbox').read(nameOf(offset)).then(out => out.value, () => null)
   // (a request, no offset yet: given as it arrives; -> its offset)
   ctx.submit = async asked => {
     let offset

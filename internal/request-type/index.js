@@ -5,7 +5,7 @@
 import { existsSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { uriOf } from 'mycelium-avro'
-import { filled, drop, answered, opened, MREPOS, AUTHOR } from 'mrepo-base-request'
+import { filled, drop, completed, opened, MREPOS, AUTHOR } from 'mrepo-base-request'
 import { typesOf, refers, fileOf } from '../types/index.js'
 
 // How long the registry is waited for, in seconds: a local mrepo, a get of
@@ -82,7 +82,7 @@ async function asked (ctx, registry, uri, timeout) {
   const here = ctx.uri ?? ctx.name
   const request = filled({ protocol: 'avro-registry', action: 'get', uri: ['main', uri] }, { from: here, to: registry.uri, reply: `/${here}/avro` })
   const offset = drop(registry.dir, registry.uri, request)
-  const text = await answered(registry.dir, offset, { timeout })
+  const text = await completed(registry.dir, offset, { timeout })
   if (!text) throw new Error(`type not held: ${uri} (the schema registry did not complete the request in ${timeout} s)`)
   const done = JSON.parse(text).value?.returned
   if (done?.status !== 'done') throw new Error(`type not held: ${uri} (${done?.message ?? 'the schema registry returned nothing'})`)
