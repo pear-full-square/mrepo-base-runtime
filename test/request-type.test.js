@@ -131,8 +131,7 @@ test('the real pass: an action attaching a value of a type not held, its type re
   await layer(ctx, 'protocols').put('note', {}, 'Activate note')
   ctx.protocols = { note: { actions: { attach: { uris: ['**'] }, say: { uris: ['**'] } } } }
   const actions = { note: { attach: async () => ({ message: 'Attached.', attachments: [{ name: 'a note', type: 'haiccing/test-fixture/part', value: { n: 7 } }] }), say: async () => 'Said.' } }
-  let timeout = 10
-  ctx.requestTypes = uris => requestTypes(ctx, uris, { timeout })
+  ctx.requestTypes = uris => requestTypes(ctx, uris)
   const pass = async () => { await post(ctx); await request(ctx); await execute(ctx, { actions }); await request(ctx) }
   const run = async line => { const { name } = await internal(ctx, line); await pass(ctx); return (await layer(ctx, DONE).read(name)).value }
   const r = standIn(registry)
@@ -153,5 +152,4 @@ test('the real pass: an action attaching a value of a type not held, its type re
   const failed = await qrun('note/attach .')
   t.alike([failed.returned.status, failed.returned.message.split('\n')[1]], ['failed', 'type not held: haiccing/test-fixture/part (the schema registry did not complete the request in 0.3 s)'], 'the registry silent: failed after the timeout, said')
   t.is((await qrun('note/say .')).returned.status, 'done', 'the next request taken in and done')
-  timeout = 10
 })

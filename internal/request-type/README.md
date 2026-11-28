@@ -47,7 +47,7 @@ Each `type not held: <uri>`, then why:
   a filled request (`uri: ['main', <uri>]`; a URI's characters never a
   command's words), from this mrepo to the link's, its reply
   `/<mrepo>/avro`, dropped into the registry's inbox, its completion
-  waited for (`answered`); the schema its attachment, a text, read by
+  waited for (`completed`); the schema its attachment, a text, read by
   `opened`.
 - **Where the registry is**: `<work>/mrepos/<link's uri>`, mrepos side by
   side by their unique URIs.
