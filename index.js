@@ -57,7 +57,7 @@ import { openStore } from 'p2p-store'
 import { mrepos } from 'p2p-mrepo'
 import { openRepo, writer } from 'mycelium-git'
 import { nativeBackend, p2pgitBackend } from 'mycelium-git'
-import { INBOX, OUTBOX, INBOX_LAYER, OUTBOX_LAYER, MREPOS, inboxFolder, inboxOf, outboxOf, post, viewOf, gitdirOf, setting, request, principals, layer, internal, admit, hookOf, parse, runLines, DONE, nameOf, tick, drop, record, checkpoint } from 'mrepo-base-request'
+import { INBOX, OUTBOX, INBOX_LAYER, OUTBOX_LAYER, MREPOS, inboxFolder, inboxOf, outboxOf, post, viewOf, gitdirOf, setting, request, principals, layer, internal, drain, hookOf, parse, runLines, DONE, nameOf, tick, drop, record, checkpoint } from 'mrepo-base-request'
 import { execute, failed, XPATH_LOG } from 'mrepo-base-execute'
 import { IDENTITY } from 'mrepo-base-xpath'
 export { run as runtimeRun } from './external/run/index.js'
@@ -201,7 +201,8 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
   // over as the job's promise ends: queued here, admitted at the next pass
   // into pending as the mrepo's own (admit, origin internal), under the
   // offset the job reserved (key: that offset), the one writer kept one;
-  // taken off the queue only once admitted.
+  // taken off the queue only once admitted (mrepo-base-request's drain).
+  // In memory only: a stop admits nothing queued.
   ctx.responses = []
   ctx.respond = (returned, key) => { ctx.responses.push({ returned, key }); wake() }
   // a request returned, from its outbox layer: null until it is there
@@ -389,13 +390,11 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
       // the lines queued as the mrepo's own: placed now, between passes
       stage = 'own'
       for (const q of ctx.queued.splice(0)) await internal(ctx, q.line, q.name)
-      // the jobs' outputs handed over: each admitted under its parent
+      // the jobs' outputs handed over: each admitted under its parent, by
+      // the request protocol's drain (the one: off the queue only once
+      // admitted; one that fails stays queued, with those after it)
       stage = 'responses'
-      while (ctx.responses.length) {
-        const { returned, key } = ctx.responses[0]
-        await admit(ctx, returned, { origin: 'internal', name: nameOf(Number(key)), key })
-        ctx.responses.shift()
-      }
+      await drain(ctx)
       stage = 'request'
       await request(ctx)
       stage = 'execute'

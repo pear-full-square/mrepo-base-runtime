@@ -58,8 +58,13 @@ mrepo's own packages: `bare
   returned, queued in memory and admitted by the next pass into
   `request/pending/default` as the mrepo's own (origin internal), under
   the offset the job reserved, its key that offset: addressed to its
-  parent by its `reply`. Taken off the queue only once admitted; the
-  runtime woken. The runtime the one writer still.
+  parent by its `reply`. The pass admits them by `mrepo-base-request`'s
+  `drain`, the one drain: taken off the queue only once admitted; the
+  runtime woken. The runtime the one writer still. A job runs in the
+  runtime's memory, and its output stays queued in memory until
+  admitted: a stop admits nothing queued, so after a restart the parent
+  stays waiting, with nothing to complete it. The waiting request timing
+  out is the `execute` layer's housekeeping, not built.
 - What it checks by (`ctx.types`, `typesOf(repo)`): the types its own
   mrepo holds, in its `avro` layer (`/avro/types/<org>/<package>/
   <name>.avsc`), read once as it starts, and again after a type is
@@ -117,7 +122,8 @@ mrepo's own packages: `bare
 - **A pass that runs on is said**: one still running after a minute is
   reported once, on stderr and in the mrepo's folder,
   `runtime-stall.json`: the step it is at (`heads`, `post`, `intake`,
-  `own`, `responses`, `request`, `execute`, `request again`, `heads again`,
+  `own`, `responses`, `request`, `execute`, `request again`, `checkpoint`,
+  `heads again`,
   `waiting`, `failed`) and since when. Until it ends, no other pass is
   made: the inbox is not taken in.
 - `stop({ repo, pid })`: a runtime ended, waited for until its process has
