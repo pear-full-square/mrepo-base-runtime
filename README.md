@@ -122,6 +122,10 @@ mrepo's own packages: `bare
   only while the inbox is open, so a push and its admission (the intake,
   the parent's continuation) are one pass; only for a waiting request
   with no continuation yet in pending or on its branch: pushed once.
+  A limit of what is built: a line of the boot hook runs before the
+  inbox is open, so a request it sends a command on from would wait
+  and never be continued; no boot hook does that today (a commission
+  hook's lines run with the inbox open).
 - **A pass is made when something arrives**, not on a clock. The inbox
   folder (`<dir>/haicc/inbox`) is watched, and so is the outbox folder
   (`haicc/outbox`) of each linked mrepo a request here waits for (by its

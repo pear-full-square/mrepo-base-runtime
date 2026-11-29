@@ -361,7 +361,7 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
   // parent's continuation. Pushed once: not for a parent with its
   // continuation in pending or on its branch already.
   const back = async () => {
-    const waiting = (await principals(ctx)).filter(p => p.waiting && !p.response && p.request.sent?.folder)
+    const waiting = (await principals(ctx)).filter(p => p.waiting && !p.continuation && p.request.sent?.folder)
     if (!waiting.length) return
     const pending = layer(ctx, PENDING)
     const queued = []
@@ -443,7 +443,7 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
         // their sent: its folder; a job's output is handed over,
         // ctx.respond: no folder): the listening of the way back
         stage = 'waiting'
-        const waiting = dir ? (await principals(ctx)).filter(p => p.waiting && !p.response && p.request.sent?.folder).map(p => outboxOf(join(dir, p.request.sent.folder)).folder) : []
+        const waiting = dir ? (await principals(ctx)).filter(p => p.waiting && !p.continuation && p.request.sent?.folder).map(p => outboxOf(join(dir, p.request.sent.folder)).folder) : []
         const { all, added } = watch([inbox, ...new Set(waiting)])
         next = added ? 0 : all ? idle : every
       }
