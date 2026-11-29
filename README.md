@@ -62,8 +62,8 @@ mrepo's own packages: `bare
   `drain`, the one drain: taken off the queue only once admitted; the
   runtime woken. The runtime the one writer still. A job runs in the
   runtime's memory, and its output stays queued in memory until
-  admitted: a stop admits nothing queued, so after a restart the parent
-  stays waiting, with nothing to complete it. The waiting request timing
+  admitted: after a restart its parent waits for ever, a known issue
+  (`base-docs-hdlc`, `known-issues`). The waiting request timing
   out is the `execute` layer's housekeeping, not built.
 - What it checks by (`ctx.types`, `typesOf(repo)`): the types its own
   mrepo holds, in its `avro` layer (`/avro/types/<org>/<package>/
@@ -122,10 +122,8 @@ mrepo's own packages: `bare
   only while the inbox is open, so a push and its admission (the intake,
   the parent's continuation) are one pass; only for a waiting request
   with no continuation yet in pending or on its branch: pushed once.
-  A limit of what is built: a line of the boot hook runs before the
-  inbox is open, so a request it sends a command on from would wait
-  and never be continued; no boot hook does that today (a commission
-  hook's lines run with the inbox open).
+  A boot hook line that sends a command on hangs the boot: a known
+  issue (`base-docs-hdlc`, `known-issues`).
 - **A pass is made when something arrives**, not on a clock. The inbox
   folder (`<dir>/haicc/inbox`) is watched, and so is the outbox folder
   (`haicc/outbox`) of each linked mrepo a request here waits for (by its
