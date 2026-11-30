@@ -68,8 +68,8 @@ export { start as runtimeStart } from './external/start/index.js'
 export { stop as runtimeStop } from './external/stop/index.js'
 export { programAt, stateOf as programState, launch as launchProgram, end as endProgram } from './internal/program/index.js'
 import { typesOf, HELD, fileOf } from './internal/types/index.js'
-import { requestTypes, TYPE_TIMEOUT, LINK } from './internal/request-type/index.js'
-export { typesOf, HELD, fileOf, requestTypes, TYPE_TIMEOUT, LINK }
+import { requestTypes, schemaRead, TYPE_TIMEOUT, LINK, SCHEMA } from './internal/request-type/index.js'
+export { typesOf, HELD, fileOf, requestTypes, schemaRead, TYPE_TIMEOUT, LINK, SCHEMA }
 import { pathToFileURL } from 'bare-url'
 import pkg from './package.json' with { type: 'json' }
 
@@ -175,9 +175,11 @@ export async function run ({ work: w, repo: given = null, every = 200, idle = 20
   // outbox: /<uri>/haicc/outbox; its boxes' topics are the plane's
   // positions, /haicc/inbox and /haicc/outbox).
   ctx.uri = await ctx.repo.read(IDENTITY).then(b => JSON.parse(b.toString()).uri, () => null) ?? repo.name
-  // What it checks by: the types its own mrepo holds, in its avro layer
-  // (the three essential types there from its deploy), read once, now. The
-  // inbox takes nothing in without them (mrepo-base-request, wrong).
+  // The types its own mrepo holds, in its avro layer, read once, now: for
+  // what its code does not know, a value whose type its data names (an
+  // attachment's content). None laid in: what the code knows it reads and
+  // writes by code made for it (base-docs-avro, "Build time and runtime
+  // apart").
   ctx.types = await typesOf(ctx.repo)
   // A type it needs and does not hold, requested of the schema registry
   // through its link (internal/request-type): ctx.types read again after.
