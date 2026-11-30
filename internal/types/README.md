@@ -3,15 +3,12 @@
 The types a runtime's own mrepo holds, in its `avro` layer, for what its code does not know.
 
 A runtime has its types from its own mrepo's `avro` layer,
-`avro/types/<org>/<package>/<name>.avsc`, whichever mrepo it runs
-(`base-docs-package`, `mrepo/avro/`): a value whose type its data names
-(an attachment's content) is read and written by them. None is laid in
-at deploy: what the code knows (the record, the request, an
-attachment's wrapper, the registry's answer) it reads and writes by code
-made for it, checked at build time (`base-docs-avro`, "Build time and
-runtime apart"). Nothing is checked by a type where it is read
-(internal is trusted). No folder outside the mrepo is read, and no
-other mrepo.
+`avro/types/<org>/<package>/<name>.avsc` (`base-docs-package`,
+`mrepo/avro/`): a value whose type its data names (an attachment's
+content) is read and written by them. None is laid in at deploy: what
+the code knows it reads and writes by code made for it, checked at
+build time (`base-docs-avro`, "Build time and runtime apart"). No
+folder outside the mrepo is read, and no other mrepo.
 
 ## Signature
 
