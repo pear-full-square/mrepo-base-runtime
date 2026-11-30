@@ -9,7 +9,7 @@ import fs, { mkdtempSync, mkdirSync, rmSync, existsSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { tmpdir } from 'bare-os'
 import { p2pgitBackend, writer, openRepo } from 'mycelium-git'
-import { inboxOf, outboxOf, OUTBOX, record, returned, ensure, internal, post, request, layer, AUTHOR, PENDING, EXECUTE, DONE } from 'mrepo-base-request'
+import { inboxOf, outboxOf, OUTBOX, requestRecord, returned, ensure, internal, post, request, layer, AUTHOR, PENDING, EXECUTE, DONE } from 'mrepo-base-request'
 import { execute } from 'mrepo-base-execute'
 import { primitiveOf } from 'mycelium-avro'
 import { typesOf, requestTypes, schemaRead, fileOf, LINK, SCHEMA } from '../index.js'
@@ -60,7 +60,7 @@ function standIn (registry, how = () => 'done') {
       const done = as === 'done' && SCHEMAS[uri]
         ? returned(req, 'done', `${uri}: its schema.`, [attached(uri, JSON.stringify(SCHEMAS[uri]))])
         : returned(req, 'failed', `unknown type: ${uri} (not in the schema registry)`)
-      outboxOf(registry).put(offset, record(OUTBOX, done, offset))
+      outboxOf(registry).put(offset, requestRecord(OUTBOX, done, offset))
     }
   }, 20)
   return { arrived, stop: () => clearInterval(tick) }

@@ -97,7 +97,7 @@ mrepo's own packages: `bare
   (`internal/program`); `runtime/lay . <path>`: a package's runtime
   config, its hooks, laid into the runtime layer: the second half of a
   deploy, for a platform (`<path>` a package placed in the mrepo's
-  folder, by its path there). Without `service` (no `runtime/service.json`): no
+  folder, by its path there). Without `service` (no `runtime/service-state` topic): no
   gate, and the runtime keeps running until stopped.
 - An mrepo by its directory (`run({ repo })`, as `ask`, `start`, `open`):
   `<work>/mrepos/<name>`, on the filesystem storage, its socket
