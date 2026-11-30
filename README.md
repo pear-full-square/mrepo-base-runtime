@@ -78,8 +78,9 @@ mrepo's own packages: `bare
   registry through its link (`ctx.requestTypes`,
   `internal/request-type`), its answer read by a fixed reader
   (`schemaRead`).
-- Its unique URI, `<swarm>/<peer>`, a path, read from its runtime layer
-  (`/runtime/mrepo.json`) as it starts; its name where it has none. It is
+- Its unique URI, `<swarm>/<peer>`, a path, read from its identity
+  topic's latest record (`/runtime/identity`, written at deploy) as it
+  starts; its name where it has none. It is
   how the mrepo is addressed: its requests', a reply to its plane
   outbox (`/<uri>/haicc/outbox`); its boxes' records' topics are the
   plane's positions (`/haicc/inbox`, `/haicc/outbox`). In its status:
