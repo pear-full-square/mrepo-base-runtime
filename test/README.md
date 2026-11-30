@@ -9,7 +9,7 @@ Shared by the tests, not a test itself. A program as `runtime/start` starts one:
 ## `program.test.js`
 
 - programAt: a package by its path in the mrepo's folder; nothing outside it
-- lay: a placed package's runtime config into the runtime layer, its hooks; nothing else
+- lay: a placed package's runtime config into the runtime layer, by the one rule: its hooks one record (the hooks document replaced), a laid record stamped; nothing else
 - start and stop: a placed package's program, its own process, its state beside it, ended with its runtime
 
 ## `runtime.js`
