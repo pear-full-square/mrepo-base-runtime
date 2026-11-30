@@ -3,9 +3,8 @@
 The types a runtime's own mrepo holds, in its `avro` layer, for what its code does not know.
 
 A runtime has its types from its own mrepo's `avro` layer, one topic,
-`/avro/types`, its latest record's value the document of the types by
-URI, a `held-types` (`{ types: { <uri>: { text } } }`, the registry
-component's type; `base-docs-package`, `mrepo/avro/`): a value whose type its data names (an attachment's
+`/avro/types`, its latest record a `held-types` (`base-docs-package`,
+`mrepo/avro/`): a value whose type its data names (an attachment's
 content) is read and written by them. None is laid in at deploy: what
 the code knows it reads and writes by code made for it, checked at
 build time (`base-docs-avro`, "Build time and runtime apart"). No
