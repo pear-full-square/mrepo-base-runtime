@@ -1,5 +1,6 @@
 // The XPath log on an mrepo made for the test, its passes run by hand as the
-// runtime runs them: an action reading through exec.xpath; its XPathRequests
+// runtime runs them (its storage set by hand, and the checkpoint called
+// here, as the runtime's pass calls it; the pass itself not run): an action reading through exec.xpath; its XPathRequests
 // written as files into the xpath/log folder as its request ends, no commit;
 // then the runtime's checkpoint of that folder (mrepo-base-request's
 // checkpoint, XPATH_LOG): in the layer.

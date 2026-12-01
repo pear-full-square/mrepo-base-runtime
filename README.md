@@ -192,4 +192,4 @@ mrepo's own packages: `bare
 
 ## Tests
 
-- `brittle-bare test/*.test.js` (Bare installed): the runtime from the command line (its version, a bad call); a package's program placed, started, stopped, its config laid; the types an mrepo holds, from its avro layer; a type requested of a registry stood in for, and through a real pass; the registry's answer read by its fixed reader; the XPath log, an action's XPathRequests in its folder, in the layer after a checkpoint; each test by its name in [test/](test/).
+- `brittle-bare test/*.test.js` (Bare installed): the runtime from the command line (its version, a bad call); a package's program placed, started, stopped, its config laid; the types an mrepo holds, from its avro layer; a type requested of a registry stood in for, and through a real pass; the registry's answer read by its fixed reader; the XPath log, an action's XPathRequests in its folder, in the layer after a checkpoint (called by the test, as a pass calls it); each test by its name in [test/](test/).
