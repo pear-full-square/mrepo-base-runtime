@@ -31,8 +31,6 @@ was there to remove (nothing done).
 
 - `VARIANTS`: `/avro/variants`.
 - `SHORTCUTS`: `/avro/shortcuts`.
-- `LINK_TYPE`: `haiccing/base-package-runtime/link`, the type a link's
-  variant names.
 
 ## Design
 
